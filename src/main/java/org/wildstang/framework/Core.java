@@ -1,11 +1,15 @@
 package org.wildstang.framework;
 
 import org.wildstang.framework.subsystem.SubsystemManager;
+import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.DriverStationDisplay;
+import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.framework.RobotBase;
 import org.wpilib.hardware.hal.RobotMode;
 import org.wpilib.system.RobotController;
+import org.wpilib.tunable.TunableBoolean;
+import org.wpilib.tunable.Tunables;
 
 import java.util.ArrayList;
 
@@ -26,6 +30,11 @@ public class Core extends WsTelemetry {
     private static final int LOOP_RATE = 50;
 
     private static Core instance;
+
+    private Alliance alliance = Alliance.BLUE;
+
+    private boolean isBlueToggle = true;
+    private TunableBoolean allianceColor = Tunables.addBoolean("Is Blue", true);
 
     /**
      * Gets the static instance of the class, or constructs it if it doesn't already exist.
@@ -103,6 +112,10 @@ public class Core extends WsTelemetry {
      * Called on robotPeriodic() to trigger all managers and their children to update.
      */
     public void update() {
+        if (allianceColor.get() != isBlueToggle){
+            isBlueToggle = !isBlueToggle;
+            alliance = isBlueToggle ? Alliance.BLUE : Alliance.RED;
+        }
         OpModeEnum opMode = getOpMode();
         String name = opMode != null ? opMode.getName() : "";
         telemetry.log("Op Mode", name);
@@ -149,5 +162,27 @@ public class Core extends WsTelemetry {
      */
     public SubsystemManager getSubsystemManager() {
         return subsystemManager;
+    }
+
+    /**
+     * Returns true if we are on the Blue Alliance, false if we are on the Red Alliance
+     * @return boolean true if we are Blue, false if we are red
+     */
+    public boolean isBlue(){
+        return alliance == Alliance.BLUE;
+    }
+
+    /**
+     * Sets the robot to the alliance of the driver station
+     */
+    public void setAlliance(){
+        alliance = MatchState.getAlliance().get();
+        if (alliance == Alliance.BLUE){
+            allianceColor.set(true);
+            isBlueToggle = true;
+        } else {
+            allianceColor.set(false);
+            isBlueToggle = false;
+        }
     }
 }

@@ -15,5 +15,6 @@ public abstract class WsCANBus {
     public static CANBus S2 = new CANBus(CANPort.CAN_S2);
     public static CANBus S3 = new CANBus(CANPort.CAN_S3);
     public static CANBus S4 = new CANBus(CANPort.CAN_S4);
+    public static CANBus driveCANivore = new CANBus("drive_canivore");
 
 }

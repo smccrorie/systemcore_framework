@@ -6,12 +6,18 @@ import org.wildstang.framework.subsystem.SubsystemEnum;
 import org.wildstang.po27.subsystem.GamepadTest;
 import org.wildstang.po27.subsystem.LoopTimer;
 import org.wildstang.po27.subsystem.MotorControl;
+import org.wildstang.po27.subsystem.LED.LedController;
+import org.wildstang.po27.subsystem.swerve.SwerveDrive;
+import org.wildstang.po27.subsystem.targeting.WsLocalization;
 
 public enum WsSubsystems implements SubsystemEnum {
 
     LOOP_TIMER("Loop Timer", LoopTimer.class),
     GAMEPAD("Gamepad", GamepadTest.class),
-    MOTOR_CONTROL("Motor", MotorControl.class);
+    MOTOR_CONTROL("Motor", MotorControl.class),
+    WS_LOCALIZATION("Ws Localization", WsLocalization.class),
+    SWERVE_DRIVE("Swerve Drive", SwerveDrive.class),
+    LED("LED Controller", LedController.class);
 
     private String mName;
     private Class<? extends Subsystem> mSubsystemClass;
