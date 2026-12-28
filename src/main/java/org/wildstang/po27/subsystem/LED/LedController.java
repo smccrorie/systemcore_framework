@@ -17,8 +17,6 @@ import com.ctre.phoenix6.signals.StatusLedWhenActiveValue;
 import com.ctre.phoenix6.signals.StripTypeValue;
 
 import org.wpilib.driverstation.MatchState;
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.telemetry.TelemetryTable;
 
 
 public class LedController extends Subsystem {
@@ -42,8 +40,6 @@ public class LedController extends Subsystem {
     private double matchTime = 0;
 
     private CANdle led = new CANdle(CANConstants.CANDLE, WsCANBus.S0);
-
-    private final TelemetryTable ledLog = Telemetry.getTable("LED");
 
     public LedController(){
         config.LED.StripType = StripTypeValue.GRB;
@@ -95,7 +91,7 @@ public class LedController extends Subsystem {
         matchTime = MatchState.getMatchTime();
         gameData = MatchState.getGameData().get();
 
-        ledLog.log("# Match Time", matchTime);
-        ledLog.log("# Game info", gameData);
+        telemetry.log("# Match Time", matchTime);
+        telemetry.log("# Game info", gameData);
     }
 }

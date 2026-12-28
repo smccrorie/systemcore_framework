@@ -18,8 +18,6 @@ import java.util.function.DoubleSupplier;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.networktables.StructPublisher;
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.telemetry.TelemetryTable;
 
 public class WsLocalization extends Subsystem {
 
@@ -36,8 +34,6 @@ public class WsLocalization extends Subsystem {
 
     public boolean targetInView = false;
     private boolean gyroReset = false;
-
-    public TelemetryTable visionLog = Telemetry.getTable("Vision");
 
     StructPublisher<Pose2d> bestEstimatePosePublisher = 
         NetworkTableInstance.getDefault().getStructTopic("bestEstimatePose", Pose2d.struct).publish();
@@ -69,9 +65,9 @@ public class WsLocalization extends Subsystem {
         
         if(left.numTagsSeen() == 0 && right.numTagsSeen() == 0 && back.numTagsSeen() == 0 ){
 
-            visionLog.log("Vision/BestCamera", "none");
-            visionLog.log("Localization TID", 0);
-            visionLog.log("Best StdDev", 0);
+            telemetry.log("Vision/BestCamera", "none");
+            telemetry.log("Localization TID", 0);
+            telemetry.log("Best StdDev", 0);
 
             targetInView = false;
 
@@ -112,9 +108,9 @@ public class WsLocalization extends Subsystem {
             }
         }
 
-        visionLog.log("Vision/BestCamera", cameras[bestIndex].CameraID);
-        visionLog.log("Localization TID", cameras[bestIndex].tid);
-        visionLog.log("Best StdDev", bestDev);
+        telemetry.log("Vision/BestCamera", cameras[bestIndex].CameraID);
+        telemetry.log("Localization TID", cameras[bestIndex].tid);
+        telemetry.log("Best StdDev", bestDev);
         bestCamera = cameras[bestIndex];
         return (bestIndex==0) ? leftEstimate : (bestIndex==1) ? rightEstimate : backEstimate;
 

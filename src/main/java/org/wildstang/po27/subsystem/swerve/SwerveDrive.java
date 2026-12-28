@@ -25,8 +25,6 @@ import org.wpilib.math.kinematics.SwerveModuleVelocity;
 import org.wpilib.networktables.NetworkTableInstance;
 import org.wpilib.networktables.StructArrayPublisher;
 import org.wpilib.networktables.StructPublisher;
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.telemetry.TelemetryTable;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.Distance;
 import org.wpilib.units.measure.LinearVelocity;
@@ -69,7 +67,6 @@ public class SwerveDrive extends SwerveDriveTemplate {
         NetworkTableInstance.getDefault().getStructTopic("targetPose", Pose2d.struct).publish();
     StructPublisher<Pose2d> swervePosePublisher = 
         NetworkTableInstance.getDefault().getStructTopic("swervePose", Pose2d.struct).publish();
-    private final TelemetryTable swerveLog = Telemetry.getTable("Swerve Drive");
 
 
     @Override
@@ -184,14 +181,14 @@ public class SwerveDrive extends SwerveDriveTemplate {
             }
         }
             
-        swerveLog.log("horizontal Power", horizontalPower);
-        swerveLog.log("vertical Power", verticalPower);
-        swerveLog.log("rotationPower", rotationPower);
-        swerveLog.log("Rotation target", rotTarget.getDegrees());
-        swerveLog.log("Gyro Reading", swerveGyro.getDegrees());//getGyroAngle());
-        swerveLog.log("Drive mode", gameMode.toString());
-        swerveLog.log("Teleop Mode", teleopMode.toString());
-        swerveLog.log("@ speed", speedMagnitude().in(MetersPerSecond));
+        telemetry.log("horizontal Power", horizontalPower);
+        telemetry.log("vertical Power", verticalPower);
+        telemetry.log("rotationPower", rotationPower);
+        telemetry.log("Rotation target", rotTarget.getDegrees());
+        telemetry.log("Gyro Reading", swerveGyro.getDegrees());//getGyroAngle());
+        telemetry.log("Drive mode", gameMode.toString());
+        telemetry.log("Teleop Mode", teleopMode.toString());
+        telemetry.log("@ speed", speedMagnitude().in(MetersPerSecond));
         targetPosePublisher.set(targetPose);
         swervePosePublisher.set(swervePose);
         moduleStatePublisher.set(moduleStates());
